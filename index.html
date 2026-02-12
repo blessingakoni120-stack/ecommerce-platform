@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Your Online Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER/NAVBAR -->
+<header class="header" id="mainHeader">
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">🛍️ ShopHub</div>
+            <div class="hamburger" onclick="toggleMobileMenu()">☰</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" onclick="scrollToHome()">Home</a></li>
+                <li><a href="#products" onclick="scrollTo('products')">Shop</a></li>
+                <li><a href="#contact" onclick="scrollTo('contact')">Contact</a></li>
+                <li id="loginNav"><a href="#" onclick="openLoginModal()">Login</a></li>
+                <li id="registerNav"><a href="#" onclick="openModal('registerModal')">Register</a></li>
+                <li id="adminNavLink" style="display:none;"><a href="#" onclick="goToAdmin()">Admin Panel</a></li>
+                <li id="sellerNavLink" style="display:none;"><a href="#" onclick="goToSellerDash()">Dashboard</a></li>
+                <li id="logoutNavLink" style="display:none;"><a href="#" onclick="handleLogout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Welcome to ShopHub</h1>
+        <p>Your trusted marketplace for quality products from verified sellers</p>
+        <button class="btn-primary" onclick="scrollTo('products')">Shop Now</button>
+    </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section" id="products">
+    <div class="container">
+        <h2>Featured Products</h2>
+        <div class="filter-section">
+            <input type="text" id="searchBox" placeholder="Search products..." onkeyup="searchProducts()">
+            <select id="categoryFilter" onchange="filterByCategory()">
+                <option value="">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home">Home & Garden</option>
+                <option value="Sports">Sports</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products loaded here -->
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2>Need Help? Contact Us</h2>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <h3>📧 Email Support</h3>
+                <p>blessingakoni120@gmail.com</p>
+                <a href="mailto:blessingakoni120@gmail.com" class="btn-primary">Send Email</a>
+            </div>
+            <div class="contact-card">
+                <h3>📱 WhatsApp Support</h3>
+                <p>+237-650-200-798</p>
+                <a href="https://wa.me/237650200798" target="_blank" class="btn-primary">Chat on WhatsApp</a>
+            </div>
+            <div class="contact-card">
+                <h3>💬 Live Support</h3>
+                <p>Available 24/7 for customer assistance</p>
+                <p style="font-size: 0.9rem; color: #666;">Response time: Within 2 hours</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+    <p>&copy; 2026 ShopHub - All Rights Reserved | Contact: blessingakoni120@gmail.com | +237-650-200-798</p>
+</footer>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('loginModal')">&times;</span>
+        <h2>Login to ShopHub</h2>
+        
+        <div class="login-tabs">
+            <button class="tab-btn active" onclick="switchLoginTab('seller')">Seller Login</button>
+            <button class="tab-btn" onclick="switchLoginTab('admin')">Admin Login</button>
+        </div>
+
+        <!-- SELLER LOGIN -->
+        <div id="sellerLoginForm" class="login-form active">
+            <form onsubmit="handleSellerLogin(event)">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="sellerLoginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="sellerLoginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Login as Seller</button>
+            </form>
+        </div>
+
+        <!-- ADMIN LOGIN -->
+        <div id="adminLoginForm" class="login-form" style="display:none;">
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>Admin Email:</label>
+                    <input type="email" id="adminLoginEmail" value="admin@shophub.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Admin Password:</label>
+                    <input type="password" id="adminLoginPassword" required>
+                </div>
+                <div class="admin-credentials" style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9rem;">
+                    <p><strong>Demo Admin Credentials:</strong></p>
+                    <p>📧 Email: <code>admin@shophub.com</code></p>
+                    <p>🔑 Password: <code>Admin123!@#</code></p>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Login as Admin</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===== REGISTER MODAL ===== -->
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('registerModal')">&times;</span>
+        <h2>Create Seller Account</h2>
+        <form onsubmit="handleRegister(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="regFullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Business Name:</label>
+                    <input type="text" id="regBusinessName" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone:</label>
+                    <input type="tel" id="regPhone" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>WhatsApp Number:</label>
+                    <input type="tel" id="regWhatsapp" required>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Address:</label>
+                <textarea id="regAddress" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password:</label>
+                <input type="password" id="regConfirmPassword" required>
+            </div>
+
+            <p class="info-text">⏳ After registration, your account will be pending admin approval.</p>
+            <button type="submit" class="btn-primary" style="width: 100%;">Create Account</button>
+        </form>
+    </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL MODAL ===== -->
+<div id="productModal" class="modal">
+    <div class="modal-content large">
+        <span class="close" onclick="closeModal('productModal')">&times;</span>
+        <div id="productDetail">
+            <!-- Product details loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- ===== SELLER DASHBOARD ===== -->
+<div id="sellerDashboard" class="page-container" style="display:none;">
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">🛍️ ShopHub - Seller Dashboard</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="goToHome()">Home</a></li>
+                <li id="sellerNameDisplay"></li>
+                <li><a href="#" onclick="handleLogout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <button class="menu-btn active" onclick="switchSellerTab('profile')">👤 My Profile</button>
+                <button class="menu-btn" onclick="switchSellerTab('products')">📦 My Products</button>
+                <button class="menu-btn" onclick="switchSellerTab('addproduct')">➕ Add Product</button>
+                <button class="menu-btn" onclick="switchSellerTab('settings')">⚙️ Settings</button>
+                <button class="menu-btn logout" onclick="handleLogout()">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <main class="dashboard-content">
+            <!-- PROFILE TAB -->
+            <div id="profileTab" class="dashboard-tab active">
+                <h2>My Business Profile</h2>
+                <div class="profile-card">
+                    <div class="profile-item">
+                        <strong>Business Name:</strong>
+                        <p id="profileBusinessName"></p>
+                    </div>
+                    <div class="profile-item">
+                        <strong>Owner Name:</strong>
+                        <p id="profileOwnerName"></p>
+                    </div>
+                    <div class="profile-item">
+                        <strong>Email:</strong>
+                        <p id="profileEmail"></p>
+                    </div>
+                    <div class="profile-item">
+                        <strong>Phone:</strong>
+                        <p id="profilePhone"></p>
+                    </div>
+                    <div class="profile-item">
+                        <strong>WhatsApp:</strong>
+                        <p id="profileWhatsapp"></p>
+                    </div>
+                    <div class="profile-item">
+                        <strong>Address:</strong>
+                        <p id="profileAddress"></p>
+                    </div>
+                    <div class="profile-item">
+                        <strong>Account Status:</strong>
+                        <p id="profileStatus" class="status-badge"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS TAB -->
+            <div id="productsTab" class="dashboard-tab" style="display:none;">
+                <h2>My Products</h2>
+                <div class="seller-products-grid" id="sellerProductsGrid">
+                    <!-- Products loaded here -->
+                </div>
+            </div>
+
+            <!-- ADD PRODUCT TAB -->
+            <div id="addproductTab" class="dashboard-tab" style="display:none;">
+                <h2>Add New Product</h2>
+                <form class="add-product-form" onsubmit="handleAddProduct(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Product Name:</label>
+                            <input type="text" id="addProductName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (₦):</label>
+                            <input type="number" id="addProductPrice" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category:</label>
+                            <select id="addProductCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Home">Home & Garden</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Available Colors:</label>
+                            <input type="text" id="addProductColors" placeholder="e.g., Red, Blue, Green">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <textarea id="addProductDescription" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product Image:</label>
+                        <div class="image-upload" onclick="document.getElementById('addProductImage').click()">
+                            <input type="file" id="addProductImage" accept="image/*" required onchange="previewProductImage()">
+                            <p>Click to upload image or drag and drop</p>
+                            <img id="imagePreview" src="" alt="Preview" style="display:none; max-width:300px; margin-top:15px;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%;">Add Product</button>
+                </form>
+            </div>
+
+            <!-- SETTINGS TAB -->
+            <div id="settingsTab" class="dashboard-tab" style="display:none;">
+                <h2>Settings</h2>
+
+                <div class="settings-section">
+                    <h3>Change Password</h3>
+                    <form onsubmit="handleSellerChangePassword(event)">
+                        <div class="form-group">
+                            <label>Current Password:</label>
+                            <input type="password" id="currentPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>New Password:</label>
+                            <input type="password" id="newPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm New Password:</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Change Password</button>
+                    </form>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Clear All Products</h3>
+                    <p>Remove all products from your store. This action cannot be undone.</p>
+                    <button class="btn-danger" onclick="clearAllProducts()">Clear All Products</button>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Delete Account</h3>
+                    <p>Permanently delete your account and all associated data.</p>
+                    <button class="btn-danger" onclick="deleteAccount()">Delete Account</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div id="adminDashboard" class="page-container" style="display:none;">
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">🛍️ ShopHub - Admin Panel</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="goToHome()">🏠 Home</a></li>
+                <li>👤 Admin Panel</li>
+                <li><a href="#" onclick="handleAdminLogout()">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <button class="menu-btn active" onclick="switchAdminTab('dashboard')">📊 Dashboard</button>
+                <button class="menu-btn" onclick="switchAdminTab('pending')">⏳ Pending Sellers</button>
+                <button class="menu-btn" onclick="switchAdminTab('approved')">✓ Approved Sellers</button>
+                <button class="menu-btn" onclick="switchAdminTab('allproducts')">📦 All Products</button>
+                <button class="menu-btn" onclick="switchAdminTab('adminsettings')">⚙️ Settings</button>
+                <button class="menu-btn logout" onclick="handleAdminLogout()">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <main class="dashboard-content">
+            <!-- DASHBOARD TAB -->
+            <div id="dashboardTab" class="dashboard-tab active">
+                <h2>Admin Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Sellers</h3>
+                        <p class="stat-number" id="statTotalSellers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Approvals</h3>
+                        <p class="stat-number pending" id="statPendingSellers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Approved Sellers</h3>
+                        <p class="stat-number" id="statApprovedSellers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Products</h3>
+                        <p class="stat-number" id="statTotalProducts">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PENDING SELLERS TAB -->
+            <div id="pendingTab" class="dashboard-tab" style="display:none;">
+                <h2>Pending Seller Applications</h2>
+                <div class="sellers-grid" id="pendingSellersGrid">
+                    <!-- Pending sellers loaded here -->
+                </div>
+            </div>
+
+            <!-- APPROVED SELLERS TAB -->
+            <div id="approvedTab" class="dashboard-tab" style="display:none;">
+                <h2>Approved Sellers</h2>
+                <div class="sellers-grid" id="approvedSellersGrid">
+                    <!-- Approved sellers loaded here -->
+                </div>
+            </div>
+
+            <!-- ALL PRODUCTS TAB -->
+            <div id="allproductsTab" class="dashboard-tab" style="display:none;">
+                <h2>All Products</h2>
+                <div class="filter-section">
+                    <input type="text" id="adminSearchBox" placeholder="Search products..." onkeyup="adminSearchProducts()">
+                    <select id="adminCategoryFilter" onchange="adminFilterByCategory()">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Home">Home & Garden</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="products-grid" id="adminProductsGrid">
+                    <!-- All products loaded here -->
+                </div>
+            </div>
+
+            <!-- ADMIN SETTINGS TAB -->
+            <div id="adminsettingsTab" class="dashboard-tab" style="display:none;">
+                <h2>Admin Settings</h2>
+
+                <div class="settings-section">
+                    <h3>Change Admin Password</h3>
+                    <form onsubmit="handleAdminChangePassword(event)">
+                        <div class="form-group">
+                            <label>Current Password:</label>
+                            <input type="password" id="adminCurrentPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>New Password:</label>
+                            <input type="password" id="adminNewPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm New Password:</label>
+                            <input type="password" id="adminConfirmNewPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Change Password</button>
+                    </form>
+                </div>
+
+                <div class="settings-section">
+                    <h3>System Information</h3>
+                    <div class="info-box">
+                        <p><strong>Support Email:</strong> blessingakoni120@gmail.com</p>
+                        <p><strong>Support Phone:</strong> +237-650-200-798</p>
+                        <p><strong>Admin Email:</strong> admin@shophub.com</p>
+                        <p><strong>Default Admin Password:</strong> Admin123!@#</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
